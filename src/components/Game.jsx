@@ -2,7 +2,8 @@ import { useState } from "react";
 import Board from "./Board";
 
 export default function Game() {
-  const [history, setHistory] = useState([Array(9).fill(null)]);
+  const initialBoard = Array(9).fill(null);
+  const [history, setHistory] = useState([initialBoard]);
   const [currentMove, setCurrentMove] = useState(0);
   const currentSquare = history[currentMove];
   const isNext = currentMove % 2 === 0;
@@ -15,6 +16,11 @@ export default function Game() {
 
   function jumpTo(nextMove) {
     setCurrentMove(nextMove);
+  }
+
+  function resetGame() {
+    setHistory([initialBoard]);
+    setCurrentMove(0);
   }
 
   const moves = history.map((square, move) => {
@@ -37,6 +43,9 @@ export default function Game() {
       </div>
       <div className="game-info">
         <ol>{moves}</ol>
+      </div>
+      <div>
+        <button onClick={() => resetGame()}>reset?</button>
       </div>
     </div>
   );
